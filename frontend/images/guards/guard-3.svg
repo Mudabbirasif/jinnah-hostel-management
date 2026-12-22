@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Fictional illustrated security guard avatar">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fef3c7"/><stop offset="1" stop-color="#fbcfe8"/></linearGradient></defs>
+<rect width="256" height="256" rx="128" fill="url(#bg)"/><path d="M35 252c8-49 38-77 93-77s85 28 93 77" fill="#365314"/><path d="M82 110c0-41 17-63 46-63s46 22 46 63v27c0 36-20 60-46 60s-46-24-46-60z" fill="#b77950"/><path d="M78 109c-8-54 14-80 51-80 38 0 57 27 49 80l-9-21-10-17c-22 13-47 18-74 16z" fill="#292524"/><path d="M67 76 128 36l61 40-8 10H75z" fill="#713f12"/><path d="M62 78h132v11H62z" fill="#854d0e"/><path d="M107 120h10m31 0h10" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/><path d="M114 152q14 9 28 0" fill="none" stroke="#713f12" stroke-width="5" stroke-linecap="round"/><path d="M105 184v22m46-22v22" stroke="#ecfccb" stroke-width="8"/>
+</svg>

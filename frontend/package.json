@@ -1,0 +1,6 @@
+{
+  "name": "jinnah-hostel",
+  "version": "1.0.0",
+  "description": "Hostel management & booking web app",
+  "scripts": { "start": "npx serve ." }
+}

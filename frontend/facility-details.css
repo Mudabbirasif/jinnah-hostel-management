@@ -1,0 +1,63 @@
+/* Facility details page (loads after style.css; uses shared tokens, buttons and brand styles). */
+.fd-body{background:radial-gradient(900px 420px at 85% -10%,rgba(201,150,59,.13),transparent 60%),var(--cream);min-height:100vh;display:flex;flex-direction:column}
+.facility-nav{min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.facility-detail{max-width:1060px;padding-top:26px;padding-bottom:56px;flex:1;width:100%}
+.fd-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.fd-crumbs a{color:var(--muted);text-decoration:none;font-weight:600}
+.fd-crumbs a:hover{color:var(--pine-900)}
+.fd-crumbs b{color:var(--pine-900);font-weight:700}
+.fd-crumbs span{opacity:.55}
+.fd-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.fd-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,var(--pine-800),var(--pine-950));color:var(--brass-2);display:grid;place-items:center;flex-shrink:0;box-shadow:var(--sh);border:1px solid rgba(226,180,92,.35)}
+.fd-icon .ic{width:26px;height:26px}
+.fd-head .eyebrow{margin:0 0 4px}
+.facility-detail h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,48px);line-height:1.05;font-weight:600;color:var(--pine-950);letter-spacing:-.015em;margin:0 0 8px}
+.facility-lead{color:var(--muted);font-size:15.5px;line-height:1.65;margin:0;max-width:660px}
+.fd-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.fd-photo{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--sh)}
+.facility-photo{display:block;width:100%;height:clamp(240px,34vw,380px);object-fit:cover;border-radius:15px;background:#e6dfd0}
+.facility-caption{display:flex;align-items:flex-start;gap:6px;color:var(--muted);font-size:12px;line-height:1.45;margin:10px 4px 2px}
+.facility-caption .ic{width:14px;height:14px;margin-top:2px;color:var(--brass-deep);flex-shrink:0}
+.fd-sub{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--pine-950);margin:0 0 10px}
+.facility-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--sh-sm)}
+.facility-panel h2{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--pine-950);margin:0 0 12px;letter-spacing:-.01em}
+.facility-panel p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+.facility-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.facility-list li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink-2);padding:8px 10px;border-radius:10px;background:var(--cream);font-weight:500}
+.fl-check{width:22px;height:22px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex-shrink:0}
+.fl-check .ic{width:12px;height:12px;stroke-width:2.6}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.meal-panel{position:relative;overflow:hidden}
+.meal-num{position:absolute;right:14px;top:8px;font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;color:rgba(201,150,59,.24)}
+.meal-panel h2{margin-bottom:8px;font-size:21px}
+.demo-note{display:flex;align-items:flex-start;gap:7px;color:var(--muted);font-size:12.5px;line-height:1.55;margin:12px 0 0}
+.demo-note .ic{width:15px;height:15px;margin-top:2px;color:var(--brass-deep);flex-shrink:0}
+.demo-note b{color:var(--ink-2)}
+.fiction-banner{display:flex;align-items:flex-start;gap:9px;background:var(--warn-bg);border:1px solid #edd5a9;color:#7a4d12;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;margin:0 0 16px;font-weight:500}
+.fiction-banner .ic{width:17px;height:17px;margin-top:2px;flex-shrink:0}
+.guard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.guard-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh-sm);display:flex;flex-direction:column}
+.guard-avatar{width:100%;height:190px;object-fit:cover;object-position:center 22%;background:var(--cream);display:block}
+.guard-body{padding:16px;display:flex;flex-direction:column;gap:6px}
+.guard-card h2{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--pine-950);margin:0;letter-spacing:-.01em}
+.guard-rank{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--brass-deep);margin:0}
+.guard-phone{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;font-size:12.5px;line-height:1.5;color:var(--muted);margin:2px 0 0}
+.guard-phone .ic{width:14px;height:14px;margin-top:2px;color:var(--brass-deep)}
+.guard-phone b{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.guard-phone span{font-size:11.5px}
+.guard-card .demo-note{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.fd-actions{display:flex;justify-content:flex-start;margin-top:24px}
+.fd-footer{margin-top:12px;padding:22px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+@media (max-width:800px){
+  .fd-grid{grid-template-columns:1fr}
+  .fd-head{gap:12px}
+  .fd-icon{width:46px;height:46px;border-radius:13px}
+  .fd-icon .ic{width:22px;height:22px}
+  .facility-photo{height:230px}
+  .guard-avatar{height:210px}
+}
+@media (max-width:600px){
+  .brand-text small{display:none}
+  .facility-nav .btn{padding:8px 13px;font-size:12.5px}
+  .facility-detail{padding-top:18px}
+}
