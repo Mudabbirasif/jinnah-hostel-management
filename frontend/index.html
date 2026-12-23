@@ -289,10 +289,10 @@
       </div>
     </section>
 
-    <section class="gc" aria-label="Student portal login">
+    <section class="gc" aria-label="Hostel portal login">
       <div class="gc-inner">
         <div class="gate-form-heading">
-          <span class="eyebrow">Student portal</span>
+          <span class="eyebrow">Hostel Portal</span>
           <h2>Welcome back</h2>
           <p class="sub">Log in to view rooms and manage your stay.</p>
         </div>
@@ -329,13 +329,13 @@
         <form id="suF" class="gc-form" hidden>
           <label><span>Full name</span><input class="inp" id="sn" placeholder="e.g. Ahmed Raza" autocomplete="name" minlength="2" maxlength="80" required></label>
           <label><span>CNIC</span><input class="inp" id="scnic" type="text" inputmode="numeric" autocomplete="off" placeholder="xxxxx-xxxxxxx-x" maxlength="15" pattern="[0-9]{5}-[0-9]{7}-[0-9]" title="Enter your 13-digit Pakistan CNIC" required></label>
+          <label><span>Phone number</span><input class="inp" id="sp" type="tel" autocomplete="tel" placeholder="03xx-xxxxxxx" required></label>
           <div class="fg two">
-            <label><span>Phone number</span><input class="inp" id="sp" type="tel" autocomplete="tel" placeholder="03xx-xxxxxxx" required></label>
             <label><span>Password</span><input class="inp" id="sw" type="password" autocomplete="new-password" placeholder="8+ characters" minlength="8" maxlength="72" required></label>
+            <label><span>Confirm password</span><input class="inp" id="sc" type="password" autocomplete="new-password" placeholder="Re-enter password" required></label>
           </div>
           <p class="password-hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".8" fill="currentColor" stroke="none"/></svg><span>Use 8+ characters with uppercase, lowercase, a number and a special character.</span></p>
           <label><span>Email address (verification required)</span><input class="inp" id="semail" type="email" autocomplete="email" placeholder="you@email.com" required></label>
-          <label><span>Confirm password</span><input class="inp" id="sc" type="password" autocomplete="new-password" placeholder="Re-enter password" required></label>
           <button class="btn block" type="submit">Create account</button>
           <p class="form-switch">Already registered? <a href="#" data-a="l">Login</a></p>
         </form>
