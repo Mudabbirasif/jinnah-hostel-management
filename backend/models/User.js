@@ -42,10 +42,9 @@ const userSchema = new Schema({
 userSchema.index({ cnic: 1 }, { unique: true, sparse: true });
 
 /* Hash the password only when it is new or changed */
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);
-  next();
 });
 
 userSchema.methods.comparePassword = function (plain) {

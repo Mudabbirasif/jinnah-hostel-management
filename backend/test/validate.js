@@ -1,6 +1,7 @@
 /* test/validate.js - checks every model's rules WITHOUT needing a database.  Run: npm test */
 const assert = require('assert');
 const mongoose = require('mongoose');
+mongoose.set('bufferCommands', false);
 const { Hostel, User, Room, Booking, Payment, Complaint, Facility, Review, Notification } = require('../models');
 const { getLastMonthlyAnniversary } = require('../jobs/rentReminders');
 const id = () => new mongoose.Types.ObjectId();
@@ -68,4 +69,25 @@ assert.deepStrictEqual(
   { month: '2026-02', day: 28 }
 );
 console.log('PASS monthly rent reminder dates (anniversary and month-end)');
-console.log('\nAll model checks passed ✔');
+
+async function verifyUserPasswordSaveHook() {
+  const plainPassword = 'StrongPass1!';
+  const user = new User({
+    name: 'Hook Test Admin',
+    phone: '0300-1112223',
+    password: plainPassword,
+    role: 'admin'
+  });
+
+  await assert.rejects(user.save(), /before initial connection/);
+  assert.notStrictEqual(user.password, plainPassword, 'save hook should hash a changed password');
+  assert.match(user.password, /^\$2[aby]\$/);
+  console.log('PASS User password save hook without a database');
+}
+
+verifyUserPasswordSaveHook().then(() => {
+  console.log('\nAll model checks passed ✔');
+}).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
