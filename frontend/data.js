@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FL = ['Ground', '1st', '2nd'], BED = ['A', 'B', 'C'], TOKEN_KEY = 'hostel_token';
-const API_BASE = '/api';
+const API_BASE = window.JINNAH_API_BASE || '/api';
 
 /* Inline SVG paths (24x24, stroke-based) used across the site and in JS-rendered cards. */
 const ICONS = {

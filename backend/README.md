@@ -22,6 +22,20 @@ Express + MongoDB API for student registration, room availability, bookings, pay
 
 The API will fail to start if `JWT_SECRET` is missing or MongoDB cannot be reached. A local MongoDB server must be installed and running; setting `MONGO_URI` only configures the connection address.
 
+## Deploy backend to Render
+
+The repository includes a Render Blueprint at `../render.yaml`. In Render, create a new Blueprint from this repository and provide the requested environment values:
+
+- `MONGO_URI`: the rotated MongoDB Atlas connection string.
+- `CLIENT_ORIGIN`: the deployed Vercel production origin, such as `https://<your-project>.vercel.app`.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and optionally `MAIL_FROM`: configure these only if email verification and email-code login should work. Without SMTP, those email features return a service error.
+
+Render generates `JWT_SECRET`. Do not add these backend secrets to Vercel or commit them. Render assigns `PORT` automatically. The Blueprint uses a paid web service with a 1 GB persistent disk mounted at `backend/uploads`, required to preserve private booking files across deploys. Its health check is `/api/health`.
+
+The upload service uses `/tmp/uploads` when running under Vercel to avoid read-only filesystem errors. Vercel's temporary storage is not durable and may not be available to a later function invocation, so use the Render persistent disk for private booking uploads.
+
+After the Render service is live, set Vercel's `API_BASE_URL` to `https://<your-render-service>.onrender.com/api`. The complete frontend steps are in [the frontend README](../frontend/README.md). If this Atlas database has not been seeded yet, run `npm run seed` from the backend service once before opening the site.
+
 ## Before publishing to GitHub
 
 The project-root `.gitignore` excludes `node_modules/`, `.env`, and `backend/uploads/`. Before pushing, verify that `backend/.env` and uploaded student files are ignored; never commit environment files, passwords, database URIs, API keys, or personal documents. Live hosting must provide persistent private storage for `backend/uploads/`.

@@ -3,7 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
 
-const UPLOAD_DIRECTORY = path.join(__dirname, '..', 'uploads');
+const UPLOAD_DIRECTORY = process.env.VERCEL
+  ? '/tmp/uploads'
+  : path.join(__dirname, '..', 'uploads');
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PROFILE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const ATTACHMENT_TYPES = new Set([...PROFILE_TYPES, 'application/pdf']);

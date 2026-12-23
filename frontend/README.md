@@ -11,6 +11,16 @@ This frontend is served by the backend and loads hostel, room, booking, account,
 
 The frontend uses the same-origin `/api` path. Locally, open `http://localhost:4000`.
 
+## Deploy frontend to Vercel
+
+The backend must be deployed separately; see the Render setup in [the backend README](../backend/README.md). In Vercel, import this GitHub repository, set **Root Directory** to `frontend`, and use the included Vercel build configuration. Add this environment variable for Production (and Preview if needed):
+
+| Variable | Value |
+|---|---|
+| `API_BASE_URL` | `https://<your-render-service>.onrender.com/api` |
+
+`API_BASE_URL` is a public API address, not a secret. Deploy the backend first to get its URL. Then set `CLIENT_ORIGIN` in Render to the Vercel production domain (for example, `https://<your-project>.vercel.app`) and redeploy both services. Do not put database credentials, `JWT_SECRET`, SMTP credentials, or other private values in Vercel; those belong only in the backend host's environment.
+
 ## Settings
 
 | What | File |

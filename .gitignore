@@ -5,3 +5,4 @@ backend/.env
 backend/uploads/
 npm-debug.log*
 _backup_frontend_2026-12-18/
+frontend/dist/
